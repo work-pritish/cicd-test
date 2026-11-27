@@ -28,8 +28,15 @@ jobs:
       - name: Set unique version
         run: mvn -B versions:set -DnewVersion=1.0.${{ github.run_number }} -DgenerateBackupPoms=false
 
-      - name: Build, publish to Exchange, deploy to CloudHub 2.0
+      - name: Build and publish to Exchange
+        run: mvn -B -s .maven/settings.xml clean deploy
+
+      # Exchange can take a moment to index a new asset before CH2 can deploy it
+      - name: Wait for Exchange indexing
+        run: sleep 45
+
+      - name: Deploy to CloudHub 2.0
         run: >
-          mvn -B -s .maven/settings.xml clean deploy -DmuleDeploy
+          mvn -B -s .maven/settings.xml package mule:deploy -DmuleDeploy -DskipTests
           -Dclient.id="$ANYPOINT_CLIENT_ID"
           -Dclient.secret="$ANYPOINT_CLIENT_SECRET"
