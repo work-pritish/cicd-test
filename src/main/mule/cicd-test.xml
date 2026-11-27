@@ -9,5 +9,7 @@ http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/htt
 	</http:listener-config>
 	<flow name="cicd-testFlow" doc:id="67428a25-a1dc-41ab-82e3-e5d15b55c580" >
 		<http:listener doc:name="Listener" doc:id="0f7d6201-75a8-425e-a71d-f5a78ed4a050" config-ref="HTTP_Listener_config" path="/test"/>
+		<set-payload value="Test Success" doc:name="Set Payload" doc:id="dc81c98a-78e4-407a-8f37-f403d191fe71" />
+		<logger level="INFO" doc:name="Logger" doc:id="c18a7687-698d-41a7-8cc8-85e1b007d8fe" />
 	</flow>
 </mule>
